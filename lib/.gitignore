@@ -1,0 +1,22 @@
+# In VS Code terminal, create .gitignore
+echo "# Flutter/Dart" > .gitignore
+echo "*.iml" >> .gitignore
+echo "*.lock" >> .gitignore
+echo ".dart_tool/" >> .gitignore
+echo ".flutter-plugins" >> .gitignore
+echo ".flutter-plugins-dependencies" >> .gitignore
+echo ".idea/" >> .gitignore
+echo ".vscode/" >> .gitignore
+echo "build/" >> .gitignore
+echo "android/.gradle/" >> .gitignore
+echo "android/local.properties" >> .gitignore
+echo "ios/.symlinks/" >> .gitignore
+echo "ios/Flutter/App.framework" >> .gitignore
+echo "ios/Flutter/Flutter.framework" >> .gitignore
+echo "ios/Flutter/Generated.xcconfig" >> .gitignore
+echo "ios/Podfile.lock" >> .gitignore
+echo "ios/Pods/" >> .gitignore
+echo ".env" >> .gitignore
+echo "*.key" >> .gitignore
+echo "*.p12" >> .gitignore
+echo "*.jks" >> .gitignore
