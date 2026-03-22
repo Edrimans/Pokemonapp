@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import '../models/monster_model.dart';
 import '../models/player_ranking_model.dart';
+import '../models/player_model.dart';
 
 class ApiService {
   static String get baseUrl {
@@ -194,6 +195,161 @@ class ApiService {
       return jsonDecode(response.body);
     } catch (e) {
       throw Exception("Failed to delete monster: $e");
+    }
+  }
+
+  // Player CRUD Methods
+  static Future<Map<String, dynamic>> createPlayer({
+    required String playerName,
+    required String username,
+    required String password,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse("$baseUrl/create_player.php"),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({
+          "player_name": playerName,
+          "username": username,
+          "password": password,
+        }),
+      );
+
+      if (response.body.isEmpty) {
+        throw Exception("Server returned empty response");
+      }
+      return jsonDecode(response.body);
+    } catch (e) {
+      throw Exception("Failed to create player: $e");
+    }
+  }
+
+  static Future<Player?> loginPlayer({
+    required String username,
+    required String password,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse("$baseUrl/login_player.php"),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({
+          "username": username,
+          "password": password,
+        }),
+      );
+
+      if (response.body.isEmpty) {
+        throw Exception("Server returned empty response");
+      }
+
+      final data = jsonDecode(response.body);
+      if (data["success"] == true && data["data"] != null) {
+        return Player.fromJson(data["data"]);
+      }
+      return null;
+    } catch (e) {
+      throw Exception("Failed to login player: $e");
+    }
+  }
+
+  static Future<List<Player>> getPlayers() async {
+    try {
+      final response = await http.get(
+        Uri.parse("$baseUrl/get_players.php"),
+      );
+
+      if (response.body.isEmpty) {
+        throw Exception("Server returned empty response");
+      }
+
+      final Map<String, dynamic> data = jsonDecode(response.body);
+
+      if (data["success"] == true) {
+        final List list = data["data"] ?? [];
+        return list.map((e) => Player.fromJson(e)).toList();
+      } else {
+        throw Exception(data["message"] ?? "Failed to load players");
+      }
+    } catch (e) {
+      throw Exception("Failed to get players: $e");
+    }
+  }
+
+  static Future<Map<String, dynamic>> updatePlayer({
+    required int playerId,
+    required String playerName,
+    required String username,
+    required String password,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse("$baseUrl/update_player.php"),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({
+          "player_id": playerId,
+          "player_name": playerName,
+          "username": username,
+          "password": password,
+        }),
+      );
+
+      if (response.body.isEmpty) {
+        throw Exception("Server returned empty response");
+      }
+      return jsonDecode(response.body);
+    } catch (e) {
+      throw Exception("Failed to update player: $e");
+    }
+  }
+
+  static Future<Map<String, dynamic>> deletePlayer({
+    required int playerId,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse("$baseUrl/delete_player.php"),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({
+          "player_id": playerId,
+        }),
+      );
+
+      if (response.body.isEmpty) {
+        throw Exception("Server returned empty response");
+      }
+      return jsonDecode(response.body);
+    } catch (e) {
+      throw Exception("Failed to delete player: $e");
+    }
+  }
+
+  // Catch Monster Method
+  static Future<Map<String, dynamic>> catchMonster({
+    required int playerId,
+    required int monsterId,
+    required int locationId,
+    required double latitude,
+    required double longitude,
+  }) async {
+    try {
+      final response = await http.post(
+        Uri.parse("$baseUrl/catch_monster.php"),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({
+          "player_id": playerId,
+          "monster_id": monsterId,
+          "location_id": locationId,
+          "latitude": latitude,
+          "longitude": longitude,
+        }),
+      );
+
+      if (response.body.isEmpty) {
+        throw Exception("Server returned empty response");
+      }
+      return jsonDecode(response.body);
+    } catch (e) {
+      throw Exception("Failed to catch monster: $e");
     }
   }
 }
